@@ -34,8 +34,19 @@ export default async (request) => {
 
   const day = payload?.day;
   const hour = payload?.hour;
+  const dateType = payload?.dateType;
+  const allowedDateTypes = {
+    "Прогулка": "🌙 Прогулка",
+    "Кино": "🎬 Кино",
+    "Театр": "🎭 Театр",
+    "Ресторан": "🥂 Ресторан"
+  };
+
   if (!isRealDate(day) || typeof hour !== "string" || !/^([01]\d|2[0-3]):[0-5]\d$/.test(hour)) {
     return json(400, { success: false, error: "Invalid date or time" });
+  }
+  if (typeof dateType !== "string" || !Object.prototype.hasOwnProperty.call(allowedDateTypes, dateType)) {
+    return json(400, { success: false, error: "Invalid date format" });
   }
 
   const apiKey = process.env.RESEND_API_KEY;
@@ -50,6 +61,7 @@ export default async (request) => {
   const prettyDay = `${date}.${month}.${year}`;
   const safeDay = escapeHtml(prettyDay);
   const safeHour = escapeHtml(hour);
+  const safeDateType = escapeHtml(allowedDateTypes[dateType]);
 
   try {
     const response = await fetch("https://api.resend.com/emails", {
@@ -58,23 +70,22 @@ export default async (request) => {
       body: JSON.stringify({
         from: sender,
         to: [recipient],
-        subject: "Она выбрала время свидания в театр",
-        text: `Новое приглашение принято.\nДата: ${prettyDay}\nВремя: ${hour}\nПовод: Театр`,
-        html: `<h2>Она согласилась на свидание в театр 💌</h2><p><strong>Дата:</strong> ${safeDay}</p><p><strong>Время:</strong> ${safeHour}</p><p><strong>Повод:</strong> Свидание в театре</p>`
+        subject: "Она выбрала формат нашего свидания 💌",
+        text: `Новое приглашение принято.\nДата: ${prettyDay}\nВремя: ${hour}\nФормат свидания: ${allowedDateTypes[dateType]}`,
+        html: `<h2>Она выбрала наш вечер 💌</h2><p><strong>Дата:</strong> ${safeDay}</p><p><strong>Время:</strong> ${safeHour}</p><p><strong>Формат свидания:</strong> ${safeDateType}</p>`
       })
     });
     const result = await response.json().catch(() => ({}));
-  if (!response.ok) {
-  console.error("Resend API error", response.status, result);
-
-  return json(502, {
-    success: false,
-    error: "Email provider rejected the request",
-    providerStatus: response.status,
-    providerError: result.name || "unknown",
-    providerMessage: result.message || "No details"
-  });
-}
+    if (!response.ok) {
+      console.error("Resend API error", response.status, result);
+      return json(502, {
+        success: false,
+        error: "Email provider rejected the request",
+        providerStatus: response.status,
+        providerError: result.name || "unknown",
+        providerMessage: result.message || "No details"
+      });
+    }
     return json(200, { success: true, id: result.id });
   } catch (error) {
     console.error("Email send failed", error);
