@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14080c">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="format-detection" content="telephone=no">
+  <title>Вечер для двоих</title>
+  <meta name="description" content="Небольшое приглашение на особенный вечер в театре.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E♥%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <div class="veil" aria-hidden="true"></div>
+  <div class="motes" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <div class="curtains" id="curtains" aria-hidden="true">
+    <div class="curtain left"></div>
+    <div class="curtain right"></div>
+  </div>
+
+  <div id="safeProbe" aria-hidden="true"></div>
+
+  <section class="gate" id="gate">
+    <div class="panel">
+      <p class="eyebrow">Письмо открывается одной датой</p>
+      <h1>Для тебя</h1>
+      <p class="lede">Напиши дату рождения</p>
+      <form id="birthForm" autocomplete="off">
+        <label class="sr-only" for="birth">Дата рождения</label>
+        <input id="birth" name="birth" type="text" inputmode="numeric" enterkeyhint="done" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="ДД.ММ.ГГГГ" maxlength="10" aria-describedby="birthError">
+        <p class="error" id="birthError" role="alert" hidden>Неверная дата рождения. Родитесь в другое время.</p>
+        <button class="btn gold" type="submit">Открыть</button>
+      </form>
+    </div>
+  </section>
+
+  <main class="invite" id="invite">
+    <p class="eyebrow center">Один особенный вечер · только для нас</p>
+    <div class="envelope-wrap">
+      <div class="envelope" id="envelope">
+        <div class="env-back"></div>
+        <div class="letter-peek"></div>
+        <div class="env-front"></div>
+        <div class="flap"><span class="seal">Т</span></div>
+      </div>
+    </div>
+
+    <div class="ask" id="ask">
+      <h2>Вы согласны<br>на свидание?</h2>
+      <div class="actions">
+        <button class="btn gold" id="yesBtn" type="button">Да</button>
+        <div class="no-slot">
+          <button class="btn ghost" id="noBtn" type="button">Нет</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="letter-wrap" id="letterWrap" inert>
+      <form class="letter" id="letterForm">
+        <p class="eyebrow">Внутри конверта</p>
+        <h2>Выбери наш вечер</h2>
+        <p class="lede">День и время свидания в театре. Я обо всём остальном.</p>
+        <div class="fields">
+          <label>
+            День
+            <input id="day" name="day" type="date" required>
+          </label>
+          <label>
+            Время
+            <input id="hour" name="hour" type="time" value="19:00" required>
+          </label>
+        </div>
+        <p class="error" id="planError" role="alert" hidden></p>
+        <button class="btn gold" id="sendBtn" type="submit">Это наше время</button>
+      </form>
+    </div>
+  </main>
+
+  <section class="finale" id="finale" hidden>
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <div class="finale-card">
+      <p class="eyebrow">Свидание в театре</p>
+      <h2>В выбранное вами время вас будет ожидать чёрный УАЗик.</h2>
+      <svg class="uaz" viewBox="0 0 240 120" aria-hidden="true">
+        <ellipse cx="120" cy="108" rx="86" ry="6" fill="rgba(212,180,131,.35)"/>
+        <circle cx="68" cy="90" r="16" fill="#141414"/>
+        <circle cx="68" cy="90" r="6.5" fill="#d4b483"/>
+        <circle cx="176" cy="90" r="16" fill="#141414"/>
+        <circle cx="176" cy="90" r="6.5" fill="#d4b483"/>
+        <path fill="#161616" d="M34 86 V62 c0-8 7-14 16-15 l22-1 10-18 h52 l14 18 h42 c10 0 18 6 21 15 l7 25 H34z"/>
+        <path fill="#f6efe4" opacity=".92" d="M86 42 h40 l10 16 H96 z"/>
+        <path fill="#f6efe4" opacity=".72" d="M140 58 h52 c3 0 6 2 8 5 H140 z"/>
+        <circle cx="208" cy="70" r="4.2" fill="#f8e7b0"/>
+        <path d="M118 74 h14" stroke="#d4b483" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </section>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
