@@ -64,10 +64,17 @@ export default async (request) => {
       })
     });
     const result = await response.json().catch(() => ({}));
-    if (!response.ok) {
-      console.error("Resend API error", response.status, result);
-      return json(502, { success: false, error: "Email provider rejected the request" });
-    }
+  if (!response.ok) {
+  console.error("Resend API error", response.status, result);
+
+  return json(502, {
+    success: false,
+    error: "Email provider rejected the request",
+    providerStatus: response.status,
+    providerError: result.name || "unknown",
+    providerMessage: result.message || "No details"
+  });
+}
     return json(200, { success: true, id: result.id });
   } catch (error) {
     console.error("Email send failed", error);
