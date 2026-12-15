@@ -68,7 +68,7 @@
       <form class="letter" id="letterForm">
         <p class="eyebrow">Внутри конверта</p>
         <h2>Выбери наш вечер</h2>
-        <p class="lede">Выбери дату, время и то, как мы проведём этот вечер. Я обо всём остальном.</p>
+        <p class="lede">Выбери дату, время и то, как мы проведём этот вечер. Я обо всём остальном позабочусь.</p>
         <div class="fields">
           <label>
             День
@@ -107,6 +107,19 @@
       </form>
     </div>
   </main>
+
+
+  <div class="please-modal" id="pleaseModal" role="dialog" aria-modal="true" aria-labelledby="pleaseTitle" hidden>
+    <div class="please-card">
+      <div class="please-sad" aria-hidden="true">🥺</div>
+      <h2 id="pleaseTitle">Ну пожалуйста…</h2>
+      <p>Я ведь очень хочу провести этот вечер вместе с тобой.</p>
+      <div class="please-actions">
+        <button class="btn ghost" id="pleaseLater" type="button">Я подумаю</button>
+        <button class="btn gold" id="pleaseYes" type="button">Ладно, давай 💗</button>
+      </div>
+    </div>
+  </div>
 
   <section class="finale" id="finale" hidden>
     <canvas id="sky" aria-hidden="true"></canvas>
