@@ -91,6 +91,17 @@
     yesBtn.click();
   });
 
+  // Let the visitor dismiss the gentle reminder with the keyboard or backdrop.
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && pleaseModal && !pleaseModal.hidden) {
+      hidePleaseModal();
+    }
+  });
+
+  pleaseModal.addEventListener("click", (event) => {
+    if (event.target === pleaseModal) hidePleaseModal();
+  });
+
   function flee(event) {
     if (event) {
       event.preventDefault();
