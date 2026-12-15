@@ -761,3 +761,45 @@ body.passed .envelope-wrap {
   color: var(--ink);
   border-color: rgba(44, 22, 28, 0.18);
 }
+
+
+/* Final mobile safeguards for native date/time controls. */
+.fields,
+.fields label {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.fields input[type="date"],
+.fields input[type="time"] {
+  box-sizing: border-box;
+  display: block;
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow: hidden;
+  padding-inline: 10px;
+  font-size: 16px;
+}
+
+.fields input[type="date"]::-webkit-date-and-time-value {
+  min-width: 0;
+  text-align: left;
+}
+
+.fields input[type="date"]::-webkit-calendar-picker-indicator {
+  margin: 0;
+  padding: 0;
+}
+
+@media (max-width: 360px) {
+  .letter {
+    padding-inline: 15px;
+  }
+
+  .fields input[type="date"],
+  .fields input[type="time"] {
+    padding-inline: 8px;
+  }
+}
