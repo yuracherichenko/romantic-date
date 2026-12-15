@@ -803,3 +803,11 @@ body.passed .envelope-wrap {
     padding-inline: 8px;
   }
 }
+
+
+/* Heart and initial on the envelope seal. */
+.seal {
+  font-size: 16px;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
