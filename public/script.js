@@ -10,6 +10,10 @@
   const ask = document.getElementById("ask");
   const yesBtn = document.getElementById("yesBtn");
   const noBtn = document.getElementById("noBtn");
+  const pleaseModal = document.getElementById("pleaseModal");
+  const pleaseLater = document.getElementById("pleaseLater");
+  const pleaseYes = document.getElementById("pleaseYes");
+  let noAttempts = 0;
   const letterWrap = document.getElementById("letterWrap");
   const letterForm = document.getElementById("letterForm");
   const dayInput = document.getElementById("day");
@@ -70,10 +74,33 @@
     };
   }
 
+  function showPleaseModal() {
+    if (!pleaseModal || !pleaseModal.hidden) return;
+    pleaseModal.hidden = false;
+    pleaseLater.focus();
+  }
+
+  function hidePleaseModal() {
+    pleaseModal.hidden = true;
+    noBtn.focus();
+  }
+
+  pleaseLater.addEventListener("click", hidePleaseModal);
+  pleaseYes.addEventListener("click", () => {
+    pleaseModal.hidden = true;
+    yesBtn.click();
+  });
+
   function flee(event) {
     if (event) {
       event.preventDefault();
       event.stopPropagation();
+    }
+
+    noAttempts += 1;
+    if (noAttempts >= 3) {
+      showPleaseModal();
+      return;
     }
 
     const yes = yesBtn.getBoundingClientRect();
