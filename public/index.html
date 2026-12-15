@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="format-detection" content="telephone=no">
   <title>Вечер для двоих</title>
-  <meta name="description" content="Небольшое приглашение на особенный вечер в театре.">
+  <meta name="description" content="Небольшое приглашение на особенный вечер вдвоём.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
@@ -68,7 +68,7 @@
       <form class="letter" id="letterForm">
         <p class="eyebrow">Внутри конверта</p>
         <h2>Выбери наш вечер</h2>
-        <p class="lede">День и время свидания в театре. Я обо всём остальном.</p>
+        <p class="lede">Выбери дату, время и то, как мы проведём этот вечер. Я обо всём остальном.</p>
         <div class="fields">
           <label>
             День
@@ -79,6 +79,29 @@
             <input id="hour" name="hour" type="time" value="19:00" required>
           </label>
         </div>
+
+        <fieldset class="date-types" aria-describedby="dateTypeHint">
+          <legend>Формат свидания</legend>
+          <p class="date-type-hint" id="dateTypeHint">Выбери, что тебе больше по душе</p>
+          <div class="date-type-options">
+            <label class="date-type-option">
+              <input type="radio" name="dateType" value="Прогулка" required>
+              <span class="date-type-card"><span class="date-type-emoji" aria-hidden="true">🌙</span><span>Прогулка</span></span>
+            </label>
+            <label class="date-type-option">
+              <input type="radio" name="dateType" value="Кино">
+              <span class="date-type-card"><span class="date-type-emoji" aria-hidden="true">🎬</span><span>Кино</span></span>
+            </label>
+            <label class="date-type-option">
+              <input type="radio" name="dateType" value="Театр">
+              <span class="date-type-card"><span class="date-type-emoji" aria-hidden="true">🎭</span><span>Театр</span></span>
+            </label>
+            <label class="date-type-option">
+              <input type="radio" name="dateType" value="Ресторан">
+              <span class="date-type-card"><span class="date-type-emoji" aria-hidden="true">🥂</span><span>Ресторан</span></span>
+            </label>
+          </div>
+        </fieldset>
         <p class="error" id="planError" role="alert" hidden></p>
         <button class="btn gold" id="sendBtn" type="submit">Это наше время</button>
       </form>
@@ -88,8 +111,8 @@
   <section class="finale" id="finale" hidden>
     <canvas id="sky" aria-hidden="true"></canvas>
     <div class="finale-card">
-      <p class="eyebrow">Свидание в театре</p>
-      <h2>В выбранное вами время вас будет ожидать чёрный УАЗик.</h2>
+      <p class="eyebrow" id="finaleEyebrow">Наш особенный вечер</p>
+      <h2 id="finaleMessage">В выбранное вами время вас будет ожидать чёрный УАЗик.</h2>
       <svg class="uaz" viewBox="0 0 240 120" aria-hidden="true">
         <ellipse cx="120" cy="108" rx="86" ry="6" fill="rgba(212,180,131,.35)"/>
         <circle cx="68" cy="90" r="16" fill="#141414"/>

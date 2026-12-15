@@ -476,6 +476,94 @@ body.passed .envelope-wrap {
   color: rgba(44, 22, 28, 0.62);
 }
 
+
+.date-types {
+  min-width: 0;
+  margin: 4px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.date-types legend {
+  padding: 0;
+  color: rgba(44, 22, 28, 0.72);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.date-type-hint {
+  margin: 5px 0 10px;
+  color: rgba(44, 22, 28, 0.62);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.date-type-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.date-type-option {
+  position: relative;
+  display: block;
+  cursor: pointer;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+}
+
+.date-type-option input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.date-type-card {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px;
+  border: 1px solid rgba(44, 22, 28, 0.14);
+  border-radius: 15px;
+  background: #fffaf4;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.date-type-emoji {
+  font-size: 23px;
+  line-height: 1;
+}
+
+.date-type-option input:checked + .date-type-card {
+  border-color: var(--gold-deep);
+  background: #f7ebd7;
+  box-shadow: 0 0 0 3px rgba(184, 146, 78, 0.16);
+}
+
+.date-type-option input:focus-visible + .date-type-card {
+  outline: 3px solid rgba(184, 146, 78, 0.45);
+  outline-offset: 3px;
+}
+
+.date-type-option:active .date-type-card {
+  transform: scale(0.98);
+}
+
+@media (max-width: 340px) {
+  .date-type-options { gap: 7px; }
+  .date-type-card { min-height: 70px; font-size: 13px; }
+}
+
 .finale {
   position: fixed;
   inset: 0;

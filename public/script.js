@@ -14,6 +14,9 @@
   const letterForm = document.getElementById("letterForm");
   const dayInput = document.getElementById("day");
   const hourInput = document.getElementById("hour");
+  const dateTypeInputs = Array.from(document.querySelectorAll('input[name="dateType"]'));
+  const finaleEyebrow = document.getElementById("finaleEyebrow");
+  const finaleMessage = document.getElementById("finaleMessage");
   const planError = document.getElementById("planError");
   const sendBtn = document.getElementById("sendBtn");
   const finale = document.getElementById("finale");
@@ -170,7 +173,7 @@
     return `${day}.${month}.${year}`;
   }
 
-  async function sendChoice(day, hour) {
+  async function sendChoice(day, hour, dateType) {
     try {
       const response = await fetch("/.netlify/functions/send-date", {
         method: "POST",
@@ -178,7 +181,7 @@
           "Content-Type": "application/json",
           Accept: "application/json"
         },
-        body: JSON.stringify({ day, hour })
+        body: JSON.stringify({ day, hour, dateType })
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok || data.success !== true) throw new Error("mail");
@@ -202,12 +205,19 @@
       return;
     }
 
+    const selectedType = dateTypeInputs.find((input) => input.checked);
+    if (!selectedType) {
+      showPlanError("Выбери формат нашего свидания.");
+      return;
+    }
+
     const day = dayInput.value;
     const hour = hourInput.value;
+    const dateType = selectedType.value;
     sendBtn.disabled = true;
     sendBtn.textContent = "Секунду…";
 
-    const sent = await sendChoice(day, hour);
+    const sent = await sendChoice(day, hour, dateType);
     if (!sent) {
       sendBtn.disabled = false;
       sendBtn.textContent = "Это наше время";
@@ -215,6 +225,8 @@
       return;
     }
 
+    finaleEyebrow.textContent = `Наш вечер · ${dateType.toLowerCase()}`;
+    finaleMessage.textContent = `Договорились: ${dateType.toLowerCase()}! В выбранное время нас ждёт особенный вечер.`;
     finale.hidden = false;
     requestAnimationFrame(() => startFireworks(sky));
   });
