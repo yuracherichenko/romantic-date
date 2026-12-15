@@ -219,7 +219,7 @@
           "Content-Type": "application/json",
           Accept: "application/json"
         },
-        body: JSON.stringify({ day, hour, dateType })
+        body: JSON.stringify({ day, displayDay: formatDay(day), hour, dateType })
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok || data.success !== true) throw new Error("mail");
