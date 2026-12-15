@@ -57,8 +57,15 @@ export default async (request) => {
     return json(503, { success: false, error: "Mail service is not configured" });
   }
 
+  // Keep the selected calendar date as plain text; never parse it as a UTC timestamp.
   const [year, month, date] = day.split("-");
-  const prettyDay = `${date}.${month}.${year}`;
+  const calculatedDisplayDay = `${date}.${month}.${year}`;
+  const suppliedDisplayDay = payload?.displayDay;
+  const prettyDay = typeof suppliedDisplayDay === "string"
+    && /^\\d{2}\\.\\d{2}\\.\\d{4}$/.test(suppliedDisplayDay)
+    && suppliedDisplayDay === calculatedDisplayDay
+      ? suppliedDisplayDay
+      : calculatedDisplayDay;
   const safeDay = escapeHtml(prettyDay);
   const safeHour = escapeHtml(hour);
   const safeDateType = escapeHtml(allowedDateTypes[dateType]);
