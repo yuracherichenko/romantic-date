@@ -630,3 +630,134 @@ body.passed .envelope-wrap {
   }
   body.passed .envelope-wrap { opacity: 1; transform: none; }
 }
+
+
+/* Mobile layout fixes: prevent native date/time controls from overflowing. */
+.letter-wrap,
+.letter,
+.fields,
+.fields label,
+.date-types {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.fields input[type="date"],
+.fields input[type="time"] {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding-inline: 12px;
+  font-size: 16px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.letter {
+  overflow-wrap: anywhere;
+}
+
+.letter .lede {
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 480px) {
+  .invite {
+    width: 100%;
+    padding-left: max(14px, var(--sal));
+    padding-right: max(14px, var(--sar));
+    gap: 18px;
+  }
+
+  .letter {
+    width: 100%;
+    padding: 25px 18px 22px;
+    border-radius: 24px;
+  }
+
+  .letter h2 {
+    font-size: clamp(32px, 8.5vw, 40px);
+  }
+
+  .fields {
+    gap: 10px;
+    margin-top: 15px;
+  }
+
+  .fields input[type="date"],
+  .fields input[type="time"] {
+    min-height: 50px;
+    border-radius: 14px;
+  }
+
+  .date-type-options {
+    gap: 8px;
+  }
+
+  .date-type-card {
+    min-height: 72px;
+  }
+
+  .letter .btn.gold {
+    min-height: 54px;
+    margin-top: 12px;
+  }
+}
+
+/* Friendly modal shown after repeated attempts to choose “Нет”. */
+.please-modal[hidden] { display: none; }
+
+.please-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  padding: max(18px, var(--sat)) max(16px, var(--sar)) max(18px, var(--sab)) max(16px, var(--sal));
+  background: rgba(12, 4, 8, 0.72);
+  backdrop-filter: blur(7px);
+}
+
+.please-card {
+  width: min(100%, 340px);
+  padding: 28px 22px 22px;
+  border-radius: 26px;
+  text-align: center;
+  color: var(--ink);
+  background: var(--cream);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.38), inset 0 0 0 1px rgba(184, 146, 78, 0.35);
+  animation: rise 0.35s cubic-bezier(0.16, 0.84, 0.32, 1);
+}
+
+.please-sad {
+  margin-bottom: 8px;
+  font-size: 42px;
+  line-height: 1.2;
+}
+
+.please-card h2 {
+  font-size: 38px;
+  font-style: italic;
+}
+
+.please-card p {
+  margin: 10px 0 18px;
+  color: rgba(44, 22, 28, 0.72);
+  line-height: 1.5;
+}
+
+.please-actions {
+  display: grid;
+  gap: 8px;
+}
+
+.please-actions .btn {
+  width: 100%;
+  min-height: 48px;
+}
+
+.please-actions .btn.ghost {
+  color: var(--ink);
+  border-color: rgba(44, 22, 28, 0.18);
+}
